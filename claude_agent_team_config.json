@@ -1,0 +1,39 @@
+{
+  "team_name": "Claude Home Flip Command Center",
+  "agents": [
+    {
+      "name": "Deal Finder / Market Scout",
+      "file": "01_Agent_Deal_Finder_Market_Scout.md",
+      "primary_output": "Deal Score and initial buy/pass recommendation"
+    },
+    {
+      "name": "ARV / Comps Analyst",
+      "file": "02_Agent_ARV_Comps_Analyst.md",
+      "primary_output": "Conservative, midpoint, and aggressive ARV"
+    },
+    {
+      "name": "Renovation Estimator / Scope Builder",
+      "file": "03_Agent_Renovation_Estimator.md",
+      "primary_output": "Scope of work and rehab budget"
+    },
+    {
+      "name": "Profit / Offer / Exit Strategy Agent",
+      "file": "04_Agent_Profit_Offer_Exit_Strategy.md",
+      "primary_output": "MAO, starting offer, walkaway price, and final decision"
+    }
+  ],
+  "workflow": [
+    "Upload property listing, photos, comps, repair notes, and estimates.",
+    "Run Deal Finder / Market Scout.",
+    "Run ARV / Comps Analyst.",
+    "Run Renovation Estimator / Scope Builder.",
+    "Run Profit / Offer / Exit Strategy Agent.",
+    "Generate Final Property Report."
+  ],
+  "default_formula": "MAO = ARV x 70% - Repairs",
+  "risk_adjustments": {
+    "low_risk": "MAO = ARV x 75% - Repairs",
+    "standard": "MAO = ARV x 70% - Repairs",
+    "high_risk": "MAO = ARV x 65% - Repairs"
+  }
+}
